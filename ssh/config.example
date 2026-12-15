@@ -1,0 +1,30 @@
+# Example ssh config block: one managed block, the same on every machine in the lab.
+# Every address is a mesh-VPN (Tailscale) address, so each name works at home and away.
+# The firewall answers ssh only on the LAN, so it is reached through a jump host.
+# Logins use keys only. Nothing here is a real host, user, port or address: replace each <...>.
+
+# >>> lab mesh (managed; the same block on every machine) >>>
+Host laptop
+  HostName <laptop-tailnet-address>
+  User <you>
+Host desktop
+  HostName <desktop-tailnet-address>
+  User <you>
+Host jumphost
+  HostName <pi-tailnet-address>
+  User <you>
+Host hypervisor
+  HostName <hypervisor-tailnet-address>
+  User <admin-user>
+Host workstation
+  HostName <workstation-tailnet-address>
+  User <you>
+Host firewall
+  HostName <firewall-lan-address>
+  Port <ssh-port>
+  User <you>
+  ProxyJump jumphost
+Host *
+  ServerAliveInterval 30
+  StrictHostKeyChecking accept-new
+# <<< lab mesh <<<
